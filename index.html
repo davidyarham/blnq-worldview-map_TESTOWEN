@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WorldView Map</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="map-app">
+	<div class="map-app__sidebar" id="sidebar">
+		<div class="map-app__logo">
+			<i data-lucide="globe-2"></i>
+			<span>sdafasdfasdfasd</span>
+		</div>
+		<div class="map-app__search">
+			<i data-lucide="search" class="map-app__search-icon"></i>
+			<input type="text" class="map-app__search-input" id="searchInput" placeholder="Search places..." autocomplete="off">
+			<button class="map-app__search-btn" id="searchBtn" aria-label="Search">
+        <i data-lucide="arrow-right"></i>
+      </button>
+		</div>
+		<div class="map-app__search-results" id="searchResults"></div>
+		<div class="map-app__info-panel" id="infoPanel">
+			<div class="map-app__info-placeholder">
+				<i data-lucide="map-pin"></i>
+				<p>Search for a place or click on the map to see details</p>
+			</div>
+		</div>
+		<div class="map-app__layers">
+			<h3 class="map-app__layers-title">
+				<i data-lucide="layers"></i>
+				Map Layers
+			</h3>
+			<div class="map-app__layer-options">
+				<button class="map-app__layer-btn map-app__layer-btn--active" data-layer="streets">
+          <i data-lucide="map"></i>
+          Streets
+        </button>
+				<button class="map-app__layer-btn" data-layer="satellite">
+          <i data-lucide="satellite"></i>
+          Satellite
+        </button>
+				<button class="map-app__layer-btn" data-layer="terrain">
+          <i data-lucide="mountain"></i>
+          Terrain
+        </button>
+				<button class="map-app__layer-btn" data-layer="dark">
+          <i data-lucide="moon"></i>
+          Dark
+        </button>
+			</div>
+		</div>
+		<div class="map-app__coordinates" id="coordinates">
+			<i data-lucide="crosshair"></i>
+			<span id="coordText">0.0000, 0.0000</span>
+		</div>
+	</div>
+
+	<div class="map-app__container">
+		<div id="map" class="map-app__map"></div>
+		<div class="map-app__controls">
+			<button class="map-app__control-btn" id="zoomInBtn" aria-label="Zoom in">
+        <i data-lucide="plus"></i>
+      </button>
+			<button class="map-app__control-btn" id="zoomOutBtn" aria-label="Zoom out">
+        <i data-lucide="minus"></i>
+      </button>
+			<div class="map-app__control-divider"></div>
+			<button class="map-app__control-btn" id="locateBtn" aria-label="My location">
+        <i data-lucide="locate"></i>
+      </button>
+			<button class="map-app__control-btn" id="resetBtn" aria-label="Reset view">
+        <i data-lucide="maximize"></i>
+      </button>
+		</div>
+		<button class="map-app__toggle-sidebar" id="toggleSidebar" aria-label="Toggle sidebar">
+      <i data-lucide="panel-left"></i>
+    </button>
+		<div class="map-app__scale" id="scaleBar">
+			<div class="map-app__scale-bar"></div>
+			<span id="scaleText">1 km</span>
+		</div>
+	</div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
